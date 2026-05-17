@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------------------------------------------------------
+   PhiBrain Premium Evolution — theme tokens
+   Light + Dark are intentional palettes, not inversions.
+---------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Sora", "Inter", ui-sans-serif, system-ui,
+      -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Light — premium off-white, soft slate, cyan accents */
+    --bg: 248 250 252;        /* #F8FAFC */
+    --surface: 255 255 255;   /* #FFFFFF */
+    --elevated: 241 245 249;  /* #F1F5F9 */
+    --line: 226 232 240;      /* #E2E8F0 */
+    --ink: 15 23 42;          /* #0F172A */
+    --muted: 71 85 105;       /* #475569 */
+    --grid: 15 23 42;
+    color-scheme: light;
+  }
+
+  .dark {
+    /* Dark — premium navy, charcoal, cyan glow */
+    --bg: 7 11 22;            /* #070B16 */
+    --surface: 13 18 33;      /* #0D1221 */
+    --elevated: 19 26 45;     /* #131A2D */
+    --line: 30 41 64;         /* #1E2940 */
+    --ink: 226 232 240;       /* #E2E8F0 */
+    --muted: 148 163 184;     /* #94A3B8 */
+    --grid: 148 163 184;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Smooth, intentional theme transition */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: background-color 0.5s ease, border-color 0.5s ease,
+      color 0.5s ease, fill 0.5s ease, box-shadow 0.5s ease !important;
+  }
+
+  ::selection {
+    background: rgb(34 211 238 / 0.28);
+    color: rgb(var(--ink));
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .container-pro {
+    @apply mx-auto w-full max-w-7xl px-5 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-line
+      bg-surface/60 px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.18em]
+      text-muted backdrop-blur;
+  }
+
+  .glass {
+    @apply border border-line bg-surface/70 backdrop-blur-xl;
+  }
+
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+      px-6 py-3 text-sm font-semibold transition-all duration-300
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan
+      focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-gradient text-white shadow-[0_10px_30px_-10px_rgba(34,211,238,0.6)]
+      hover:shadow-[0_16px_44px_-12px_rgba(99,102,241,0.65)] hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-surface/50 text-ink
+      hover:border-cyan/60 hover:bg-surface;
+  }
+
+  .card-pro {
+    @apply rounded-3xl border border-line bg-surface/70 backdrop-blur-xl
+      transition-all duration-500;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(
+        rgb(var(--grid) / 0.05) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgb(var(--grid) / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .aurora {
+    background:
+      radial-gradient(40% 50% at 15% 20%, rgb(34 211 238 / 0.18), transparent 60%),
+      radial-gradient(45% 55% at 85% 15%, rgb(99 102 241 / 0.16), transparent 60%),
+      radial-gradient(50% 60% at 60% 90%, rgb(251 113 133 / 0.10), transparent 60%);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    will-change: transform, opacity;
+  }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

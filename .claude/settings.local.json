@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:phibraininc.github.io)",
+      "Bash(curl -sL --max-time 25 https://phibraininc.github.io/site/ -o /tmp/phibrain.html)",
+      "Read(//tmp/**)",
+      "Bash(curl -sL --max-time 20 -A \"Mozilla/5.0\" https://raw.githubusercontent.com/phibraininc/site/main/index.html -o /tmp/p.html)",
+      "Bash(echo \"exit=$?\")",
+      "Bash(curl -sL --max-time 20 https://raw.githubusercontent.com/phibraininc/site/main/Js/script.js -o /tmp/s.js)",
+      "Bash(curl -sL --max-time 20 https://raw.githubusercontent.com/phibraininc/site/main/css/style.css -o /tmp/st.css)",
+      "Bash(grep -ioE \"#[0-9a-f]{3,6}|rgba?\\\\\\([0-9, .]+\\\\\\)\" /tmp/st.css)",
+      "Bash(npm -v)",
+      "Bash(cd \"C:\\\\Projet\\\\phi 6\")",
+      "Bash(ls -la)",
+      "Bash(npm install *)",
+      "Bash(npm view *)",
+      "Bash(npx tsc *)",
+      "Bash(echo \"TYPECHECK EXIT=$?\")",
+      "Bash(echo \"EXIT=$?\")",
+      "Bash(npx next *)",
+      "Bash(node -e \"const s=require\\('fs'\\).readFileSync\\('.next/server/app/page.js','utf8'\\);const lines=s.split\\('\\\\n'\\);const L=lines[1]||lines[0];console.log\\('line2 len',L.length\\);console.log\\(L.slice\\(19600,20050\\)\\);\")",
+      "Bash(node -e \"const s=require\\('fs'\\).readFileSync\\('.next/server/app/page.js','utf8'\\);let i=s.indexOf\\('6321:'\\);while\\(i>-1 && i<s.length\\){console.log\\('---@'+i+'---'\\);console.log\\(s.slice\\(i,i+260\\)\\);i=s.indexOf\\('6321:',i+1\\);if\\(i>40000\\) break;}\")",
+      "Bash(node -e \"const s=require\\('fs'\\).readFileSync\\('.next/server/app/page.js','utf8'\\);const ls=s.split\\('\\\\n'\\);for\\(let n=7833;n<7846;n++\\){console.log\\(n+': '+\\(ls[n-1]||''\\).slice\\(0,200\\)\\);}\")",
+      "Bash(rm -rf node_modules package-lock.json)",
+      "Bash(rm -rf .next)",
+      "Bash(ls -d node_modules package-lock.json)",
+      "Bash(node -p 'require\\('\\\\''./node_modules/__TRACKED_VAR__/package.json'\\\\''\\).version')",
+      "Bash(read f *)",
+      "Bash(node -p ''\\\\''__TRACKED_VAR__ '\\\\''+require\\('\\\\''./'\\\\''+'\\\\''__TRACKED_VAR__'\\\\''.replace\\(/^\\\\.\\\\//,'\\\\'''\\\\''\\)\\).version')",
+      "Bash(node -e \"const ds=require\\('./node_modules/@react-three/fiber/package.json'\\).dependencies;console.log\\('fiber deps react-reconciler:', ds['react-reconciler']||'none \\(uses its own\\)'\\)\")",
+      "Bash(node -p \"'react-dom: '+require\\('./node_modules/react-dom/package.json'\\).version+' | react: '+require\\('./node_modules/react/package.json'\\).version\")"
+    ]
+  }
+}
